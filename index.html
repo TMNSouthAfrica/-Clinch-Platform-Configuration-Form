@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clinch Platform Configuration Form</title>
+  <meta name="description" content="Complete your details to configure your Clinch WhatsApp Sales and Support platform." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Clinch brand CI (from clinchsa.co.za) */
+      --clinch-navy: #001f3f;
+      --clinch-blue-dark: #003366;
+      --clinch-blue: #0066cc;
+      --clinch-blue-primary: #33b5ff;
+      --clinch-blue-refresh-dark: #0081c9;
+      --clinch-blue-refresh-light: #a3deff;
+      --clinch-green: #25d366;
+      --clinch-orange: #ff6b35;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --danger: #dc2626;
+      --radius: 14px;
+      --font-head: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-body: "Nunito", "Outfit", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: var(--font-body);
+      color: var(--clinch-navy);
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(51,181,255,.35), transparent 60%),
+        radial-gradient(900px 500px at 110% 10%, rgba(37,211,102,.18), transparent 60%),
+        linear-gradient(160deg, var(--clinch-navy) 0%, var(--clinch-blue-dark) 45%, var(--clinch-blue-refresh-dark) 100%);
+      background-color: var(--clinch-navy);
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
+      min-height: 100vh;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 20px 28px;
+      text-align: center;
+      color: #fff;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-head); font-weight: 600; font-size: 13px;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2);
+    }
+    .eyebrow .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--clinch-green); box-shadow: 0 0 0 4px rgba(37,211,102,.25); }
+    .hero h1 {
+      font-family: var(--font-head); font-weight: 800;
+      font-size: clamp(30px, 5vw, 44px); line-height: 1.1;
+      margin: 18px 0 12px; letter-spacing: -.01em;
+    }
+    .hero h1 span { color: var(--clinch-blue-primary); }
+    .hero p { margin: 0 auto; max-width: 600px; color: rgba(255,255,255,.82); font-size: 17px; }
+
+    /* ---------- Card ---------- */
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 64px; }
+    .card {
+      background: #fff; border-radius: 22px;
+      box-shadow: 0 30px 60px -20px rgba(0,16,40,.55), 0 0 0 1px rgba(255,255,255,.08);
+      overflow: hidden;
+    }
+    .card-head {
+      text-align: center; padding: 28px 24px 18px;
+      background: #fff;
+      border-bottom: 1px solid var(--slate-100);
+    }
+    .card-head img { width: min(300px, 70%); height: auto; display: block; margin: 0 auto; mix-blend-mode: multiply; }
+
+    .progress { position: sticky; top: 0; z-index: 5; background: #fff; padding: 14px 32px 12px; border-bottom: 1px solid var(--slate-100); }
+    .progress-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--slate-500); font-weight: 600; margin-bottom: 8px; }
+    .progress-track { height: 8px; background: var(--slate-100); border-radius: 999px; overflow: hidden; }
+    .progress-bar {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, var(--clinch-blue-primary), var(--clinch-blue-refresh-dark));
+      border-radius: 999px; transition: width .35s ease;
+    }
+
+    form { padding: 8px 32px 32px; }
+    fieldset { border: 0; margin: 0; padding: 24px 0 8px; }
+    fieldset + fieldset { border-top: 1px dashed var(--slate-200); }
+    legend {
+      float: left; width: 100%;
+      display: flex; align-items: center; gap: 12px; padding: 0;
+      font-family: var(--font-head); font-weight: 700; font-size: 20px; color: var(--clinch-navy);
+      margin-bottom: 6px;
+    }
+    legend .num {
+      display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--clinch-blue-primary), var(--clinch-blue-refresh-dark));
+      color: #fff; font-size: 15px; flex: none;
+    }
+    .section-intro { clear: both; margin: 0 0 4px 44px; padding-top: 2px; color: var(--slate-500); font-size: 14.5px; }
+
+    .field { margin: 18px 0 0; }
+    .field > label, .field .label {
+      display: block; font-family: var(--font-head); font-weight: 600; font-size: 16px; margin-bottom: 4px;
+    }
+    .req { color: var(--clinch-orange); margin-left: 2px; }
+    .help { color: var(--slate-600); font-size: 14px; margin: 0 0 8px; }
+    .help strong { color: var(--clinch-navy); }
+    .help p { margin: 0 0 4px; }
+
+    input[type="text"], input[type="email"], input[type="url"], input[type="tel"], textarea, select {
+      width: 100%; font: inherit; font-size: 16px; color: var(--clinch-navy);
+      background: var(--slate-50); border: 1.5px solid var(--slate-200); border-radius: var(--radius);
+      padding: 13px 15px; outline: none; transition: border-color .15s, box-shadow .15s, background .15s;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    input::placeholder, textarea::placeholder { color: #94a3b8; }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--clinch-blue-primary); background: #fff;
+      box-shadow: 0 0 0 4px rgba(51,181,255,.18);
+    }
+    .field.invalid input, .field.invalid textarea, .field.invalid select, .field.invalid .dropzone { border-color: var(--danger); background: #fef2f2; }
+    .error { display: none; color: var(--danger); font-size: 13.5px; font-weight: 600; margin-top: 6px; }
+    .field.invalid .error { display: block; }
+
+    .phone { display: flex; gap: 8px; }
+    .phone select { width: 130px; flex: none; padding-right: 8px; }
+
+    /* Quick-pick chips for the WhatsApp question */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .chip {
+      font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+      padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--slate-200);
+      background: #fff; color: var(--clinch-navy); transition: all .15s;
+    }
+    .chip:hover { border-color: var(--clinch-blue-primary); }
+    .chip[aria-pressed="true"] { background: rgba(37,211,102,.12); border-color: var(--clinch-green); color: #0b6b33; }
+
+    /* File upload */
+    .dropzone {
+      position: relative; display: flex; align-items: center; gap: 18px;
+      border: 2px dashed #bcd7ea; border-radius: 18px; padding: 18px; background: var(--slate-50);
+      cursor: pointer; transition: border-color .15s, background .15s;
+    }
+    .dropzone:hover, .dropzone.drag { border-color: var(--clinch-blue-primary); background: #f0f9ff; }
+    .dropzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .preview {
+      width: 92px; height: 92px; border-radius: 50%; flex: none; overflow: hidden;
+      display: grid; place-items: center; background: #fff; border: 2px solid var(--slate-200);
+      color: var(--clinch-blue-primary);
+    }
+    .preview img { width: 100%; height: 100%; object-fit: cover; }
+    .dz-text strong { display: block; font-family: var(--font-head); font-size: 16px; }
+    .dz-text span { color: var(--slate-500); font-size: 14px; }
+    .dz-text .file-name { color: var(--clinch-blue-refresh-dark); font-weight: 700; word-break: break-all; }
+    .remove-file { position: relative; z-index: 2; margin-left: auto; background: none; border: 0; color: var(--slate-500); font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; }
+
+    .notice {
+      display: flex; gap: 12px; align-items: flex-start;
+      background: #f0f9ff; border: 1px solid #cdeafe; color: var(--clinch-blue-dark);
+      border-radius: var(--radius); padding: 14px 16px; font-size: 14px; margin-top: 24px;
+    }
+    .consent { display: flex; gap: 10px; align-items: flex-start; margin-top: 22px; font-size: 14.5px; color: var(--slate-600); }
+    .consent input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--clinch-blue-refresh-dark); flex: none; }
+
+    .actions { margin-top: 26px; display: flex; flex-direction: column; align-items: stretch; gap: 10px; }
+    .btn {
+      font-family: var(--font-head); font-weight: 700; font-size: 17px; letter-spacing: .01em;
+      border: 0; border-radius: 999px; padding: 16px 28px; cursor: pointer; color: #fff;
+      background: linear-gradient(135deg, var(--clinch-blue-primary), var(--clinch-blue-refresh-dark));
+      box-shadow: 0 12px 24px -10px rgba(0,129,201,.7);
+      transition: transform .12s, box-shadow .12s, opacity .12s;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 16px 28px -10px rgba(0,129,201,.8); }
+    .btn:disabled { opacity: .7; cursor: progress; transform: none; }
+    .spinner { width: 18px; height: 18px; border: 2.5px solid rgba(255,255,255,.45); border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; display: none; }
+    .btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .draft-note { text-align: center; font-size: 13px; color: var(--slate-500); min-height: 18px; }
+
+    .alert { display: none; margin-top: 18px; padding: 14px 16px; border-radius: var(--radius); background: #fef2f2; border: 1px solid #fecaca; color: #991b1b; font-weight: 600; font-size: 14.5px; }
+    .alert.show { display: block; }
+
+    /* Success */
+    .success { display: none; text-align: center; padding: 48px 32px 56px; }
+    .success.show { display: block; }
+    .success .tick {
+      width: 84px; height: 84px; border-radius: 50%; margin: 0 auto 18px; display: grid; place-items: center;
+      background: rgba(37,211,102,.14); color: var(--clinch-green);
+    }
+    .success h2 { font-family: var(--font-head); font-size: 28px; margin: 0 0 8px; }
+    .success p { color: var(--slate-600); max-width: 480px; margin: 0 auto 6px; }
+    .success .ref { margin-top: 18px; font-size: 13px; color: var(--slate-500); }
+
+    footer { text-align: center; color: rgba(255,255,255,.7); font-size: 13.5px; padding: 0 16px 36px; }
+    footer a { color: #fff; font-weight: 700; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.35); }
+
+    .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+    @media (max-width: 560px) {
+      form { padding: 4px 18px 24px; }
+      .progress { padding: 12px 18px 10px; }
+      .section-intro { margin-left: 0; }
+      .phone select { width: 112px; }
+      .dropzone { flex-direction: column; text-align: center; }
+      .remove-file { margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="eyebrow"><span class="dot"></span>Platform onboarding</span>
+    <h1>Configure your <span>Clinch</span> platform</h1>
+    <p>Please complete all required fields below to configure your Clinch platform. Your information will be used to verify your business and create a professional presence for your customers.</p>
+  </header>
+
+  <main class="wrap">
+    <div class="card">
+      <div class="card-head">
+        <img src="assets/clinch-logo.png" alt="Clinch – WhatsApp Directory &amp; Marketplace" width="900" height="450" />
+      </div>
+
+      <div class="progress" id="progressWrap" aria-hidden="true">
+        <div class="progress-row"><span>Your progress</span><span id="progressText">0 of 0 required fields</span></div>
+        <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      </div>
+
+      <form id="configForm" novalidate>
+        <!-- Honeypot (spam trap) -->
+        <div class="hp" aria-hidden="true">
+          <label for="hp_website">Leave this empty</label>
+          <input type="text" id="hp_website" name="hp_website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <fieldset>
+          <legend><span class="num">1</span>Business details</legend>
+          <p class="section-intro">Tell us who you are and who we should speak to.</p>
+
+          <div class="field" data-field="company_name">
+            <label for="company_name">Company Name<span class="req">*</span></label>
+            <input type="text" id="company_name" name="company_name" autocomplete="organization" required />
+            <div class="error">Please enter your company name.</div>
+          </div>
+
+          <div class="field" data-field="contact_name">
+            <label for="contact_name">Main Business Contact Name &amp; Surname<span class="req">*</span></label>
+            <input type="text" id="contact_name" name="contact_name" autocomplete="name" required />
+            <div class="error">Please enter the main contact's name and surname.</div>
+          </div>
+
+          <div class="field" data-field="contact_email">
+            <label for="contact_email">Email of Main Business Contact<span class="req">*</span></label>
+            <input type="email" id="contact_email" name="contact_email" autocomplete="email" placeholder="name@company.co.za" required />
+            <div class="error">Please enter a valid email address.</div>
+          </div>
+
+          <div class="field" data-field="website">
+            <label for="website">Website Address<span class="req">*</span></label>
+            <div class="help"><p><strong>Required.</strong> The URL link for your business is required during activation to verify that your business name displays on your website.</p></div>
+            <input type="url" id="website" name="website" inputmode="url" autocomplete="url" placeholder="www.yourbusiness.co.za" required />
+            <div class="error">Please enter a valid website address.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num">2</span>Sales platform</legend>
+          <p class="section-intro">How customers will find you when they want to buy.</p>
+
+          <div class="field" data-field="sales_display_name">
+            <label for="sales_display_name">Which Display name would you like to use on the Sales platform?<span class="req">*</span></label>
+            <div class="help"><p><strong>Required.</strong> This is the <strong>display name</strong> your customers will see when searching for your products to purchase.</p></div>
+            <input type="text" id="sales_display_name" name="sales_display_name" maxlength="75" required />
+            <div class="error">Please enter a Sales display name.</div>
+          </div>
+
+          <div class="field" data-field="sales_phone">
+            <label for="sales_phone">What Contact Number would you like to use for your Clinch Sales platform?<span class="req">*</span></label>
+            <div class="help">
+              <p><strong>Required.</strong> You can use your <strong>landline number</strong> or <strong>business cellphone number</strong>.</p>
+              <p>Please ensure this is <strong>not a personal phone number.</strong></p>
+            </div>
+            <div class="phone">
+              <select id="sales_phone_cc" aria-label="Sales number country code" data-cc></select>
+              <input type="tel" id="sales_phone" name="sales_phone" inputmode="tel" autocomplete="tel-national" placeholder="e.g. 21 555 0123" required />
+            </div>
+            <div class="error">Please enter a valid phone number.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num">3</span>Support platform</legend>
+          <p class="section-intro">How customers will reach you when they need help.</p>
+
+          <div class="field" data-field="support_display_name">
+            <label for="support_display_name">Which Display name would you like to use on the Support platform?<span class="req">*</span></label>
+            <div class="help"><p><strong>Required.</strong> This is the <strong>display name</strong> your customers will see when reaching out for support.</p></div>
+            <input type="text" id="support_display_name" name="support_display_name" maxlength="75" required />
+            <div class="error">Please enter a Support display name.</div>
+          </div>
+
+          <div class="field" data-field="support_phone">
+            <label for="support_phone">What Contact Number would you like to use for your Clinch Support platform?<span class="req">*</span></label>
+            <div class="help">
+              <p><strong>Required.</strong> You can use your <strong>landline number</strong> or <strong>business cellphone number</strong>.</p>
+              <p>Please ensure this is <strong>not a personal phone number</strong> or the <strong>same number used for your Sales Platform.</strong></p>
+            </div>
+            <div class="phone">
+              <select id="support_phone_cc" aria-label="Support number country code" data-cc></select>
+              <input type="tel" id="support_phone" name="support_phone" inputmode="tel" autocomplete="off" placeholder="e.g. 82 555 0123" required />
+            </div>
+            <div class="error" id="support_phone_error">Please enter a valid phone number.</div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="num">4</span>WhatsApp &amp; branding</legend>
+          <p class="section-intro">A few final details so your profile looks the part.</p>
+
+          <div class="field" data-field="whatsapp_usage">
+            <label for="whatsapp_usage">Are you currently using either of these two numbers on WhatsApp?</label>
+            <div class="help"><p>If you are currently using either of these two numbers on WhatsApp, please specify <strong>which number you are using, or if you are using both</strong>.</p></div>
+            <div class="chips" role="group" aria-label="Quick answers">
+              <button type="button" class="chip" data-chip="Sales number only">Sales number only</button>
+              <button type="button" class="chip" data-chip="Support number only">Support number only</button>
+              <button type="button" class="chip" data-chip="Both numbers">Both numbers</button>
+              <button type="button" class="chip" data-chip="Neither number">Neither number</button>
+            </div>
+            <textarea id="whatsapp_usage" name="whatsapp_usage" placeholder="Add any extra detail here (optional)"></textarea>
+          </div>
+
+          <div class="field" data-field="company_logo">
+            <span class="label" id="logo_label">Company Logo<span class="req">*</span></span>
+            <div class="help">
+              <p>This is the display logo your customers will see when receiving a message from you.</p>
+              <p>WhatsApp Profile Logo Specs – <strong>Recommended Size:</strong> 640 x 640 pixels. <strong>The Logo will display as a circle</strong> on the end-user's screen.</p>
+            </div>
+            <div class="dropzone" id="dropzone">
+              <div class="preview" id="logoPreview" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>
+              </div>
+              <div class="dz-text" id="dzText">
+                <strong>Drop your logo here or click to browse</strong>
+                <span>PNG, JPG, WEBP or SVG · max 5 MB · preview shows the circular crop</span>
+              </div>
+              <input type="file" id="company_logo" name="company_logo" accept="image/png,image/jpeg,image/webp,image/svg+xml" aria-labelledby="logo_label" required />
+            </div>
+            <div class="error" id="logo_error">Please upload your company logo.</div>
+          </div>
+        </fieldset>
+
+        <label class="consent" for="consent">
+          <input type="checkbox" id="consent" name="consent" required />
+          <span>I confirm that the information provided is correct and that I am authorised to submit it on behalf of the business.<span class="req">*</span></span>
+        </label>
+        <div class="field" data-field="consent" style="margin:0"><div class="error">Please confirm before submitting.</div></div>
+
+        <div class="alert" id="formAlert" role="alert"></div>
+
+        <div class="actions">
+          <button type="submit" class="btn" id="submitBtn"><span class="spinner"></span><span class="btn-label">Submit configuration</span></button>
+          <div class="draft-note" id="draftNote" aria-live="polite"></div>
+        </div>
+      </form>
+
+      <section class="success" id="success" aria-live="polite">
+        <div class="tick">
+          <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
+        <h2>Thank you – we've got it!</h2>
+        <p>Your Clinch platform configuration has been submitted successfully.</p>
+        <p>Our team will verify your business details and be in touch at <strong id="successEmail"></strong> with the next steps.</p>
+        <div class="ref">Reference: <span id="successRef"></span></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    &copy; <span id="year"></span> Clinch · WhatsApp Directory &amp; Marketplace · <a href="https://clinchsa.co.za/" target="_blank" rel="noopener">clinchsa.co.za</a>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // ---- Config -------------------------------------------------------------
+    var WEBHOOK_URL = "https://connect.pabbly.com/webhook-listener/webhook/IjU3NmQwNTZhMDYzMDA0MzQ1MjZiIg_3D_3D_pc/IjU3NjcwNTZhMDYzNDA0MzU1MjZkNTUzMDUxMzAi_pc";
+    var MAX_LOGO_BYTES = 5 * 1024 * 1024;   // upload limit
+    var LOGO_MAX_SIDE = 1024;               // raster logos larger than this are scaled down before sending
+    var DRAFT_KEY = "clinch_config_form_draft_v1";
+
+    var COUNTRY_CODES = [
+      ["+27", "🇿🇦 +27"], ["+264", "🇳🇦 +264"], ["+267", "🇧🇼 +267"], ["+263", "🇿🇼 +263"],
+      ["+258", "🇲🇿 +258"], ["+268", "🇸🇿 +268"], ["+266", "🇱🇸 +266"], ["+260", "🇿🇲 +260"],
+      ["+254", "🇰🇪 +254"], ["+234", "🇳🇬 +234"], ["+44", "🇬🇧 +44"], ["+1", "🇺🇸 +1"],
+      ["+61", "🇦🇺 +61"], ["+971", "🇦🇪 +971"]
+    ];
+
+    var form = document.getElementById("configForm");
+    var $ = function (id) { return document.getElementById(id); };
+    $("year").textContent = new Date().getFullYear();
+
+    // ---- Country code selects ----------------------------------------------
+    document.querySelectorAll("select[data-cc]").forEach(function (sel) {
+      COUNTRY_CODES.forEach(function (c) {
+        var o = document.createElement("option"); o.value = c[0]; o.textContent = c[1]; sel.appendChild(o);
+      });
+      sel.value = "+27";
+    });
+
+    // ---- Helpers ------------------------------------------------------------
+    function fieldEl(name) { return form.querySelector('[data-field="' + name + '"]'); }
+    function setInvalid(name, bad, msg) {
+      var f = fieldEl(name); if (!f) return;
+      f.classList.toggle("invalid", !!bad);
+      if (msg) { var e = f.querySelector(".error"); if (e) e.textContent = msg; }
+    }
+    function val(id) { return ($(id).value || "").trim(); }
+
+    function normaliseUrl(v) {
+      v = (v || "").trim();
+      if (!v) return "";
+      if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+      return v;
+    }
+    function isValidUrl(v) {
+      try { var u = new URL(normaliseUrl(v)); return /\./.test(u.hostname) && !/\s/.test(v); } catch (e) { return false; }
+    }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+    // Returns E.164 (e.g. +27215550123) or "" if invalid
+    function toE164(cc, raw) {
+      var digits = (raw || "").replace(/[^\d+]/g, "");
+      if (!digits) return "";
+      if (digits.charAt(0) === "+") { digits = digits.replace(/\D/g, ""); }
+      else {
+        digits = digits.replace(/\D/g, "");
+        if (digits.indexOf("00") === 0) digits = digits.slice(2);
+        else {
+          var ccDigits = cc.replace("+", "");
+          if (digits.charAt(0) === "0") digits = digits.slice(1);          // local trunk prefix (e.g. 082…)
+          if (digits.indexOf(ccDigits) !== 0 || digits.length <= 9) digits = ccDigits + digits;
+        }
+      }
+      if (digits.length < 8 || digits.length > 15) return "";
+      return "+" + digits;
+    }
+
+    // ---- WhatsApp quick-pick chips -----------------------------------------
+    var chipValue = "";
+    form.querySelectorAll(".chip").forEach(function (chip) {
+      chip.setAttribute("aria-pressed", "false");
+      chip.addEventListener("click", function () {
+        var on = chip.getAttribute("aria-pressed") !== "true";
+        form.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-pressed", "false"); });
+        chip.setAttribute("aria-pressed", on ? "true" : "false");
+        chipValue = on ? chip.dataset.chip : "";
+        saveDraft(); updateProgress();
+      });
+    });
+
+    // ---- Logo upload --------------------------------------------------------
+    var logo = null; // { name, type, size, width, height, dataUrl }
+    var logoInput = $("company_logo"), dz = $("dropzone");
+
+    ["dragenter", "dragover"].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add("drag"); }); });
+    ["dragleave", "drop"].forEach(function (ev) { dz.addEventListener(ev, function () { dz.classList.remove("drag"); }); });
+    dz.addEventListener("drop", function (e) {
+      e.preventDefault();
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleLogo(e.dataTransfer.files[0]);
+    });
+    logoInput.addEventListener("change", function () { if (logoInput.files[0]) handleLogo(logoInput.files[0]); });
+
+    function readAsDataURL(file) {
+      return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(file); });
+    }
+    function loadImage(src) {
+      return new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = src; });
+    }
+
+    function handleLogo(file) {
+      var okTypes = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
+      if (okTypes.indexOf(file.type) === -1) { logo = null; renderLogo(); setInvalid("company_logo", true, "Please upload a PNG, JPG, WEBP or SVG image."); return; }
+      if (file.size > MAX_LOGO_BYTES) { logo = null; renderLogo(); setInvalid("company_logo", true, "That file is larger than 5 MB. Please upload a smaller image."); return; }
+
+      readAsDataURL(file).then(function (dataUrl) {
+        return loadImage(dataUrl).then(function (img) {
+          var w = img.naturalWidth, h = img.naturalHeight, out = dataUrl, type = file.type;
+          // Scale down very large raster images so the webhook payload stays small
+          if (type !== "image/svg+xml" && Math.max(w, h) > LOGO_MAX_SIDE) {
+            var s = LOGO_MAX_SIDE / Math.max(w, h);
+            var c = document.createElement("canvas"); c.width = Math.round(w * s); c.height = Math.round(h * s);
+            c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+            type = type === "image/jpeg" ? "image/jpeg" : "image/png";
+            out = c.toDataURL(type, 0.92); w = c.width; h = c.height;
+          }
+          logo = { name: file.name, type: type, size: Math.round((out.length - out.indexOf(",") - 1) * 3 / 4), originalSize: file.size,
+                   width: img.naturalWidth, height: img.naturalHeight, sentWidth: w, sentHeight: h, dataUrl: out };
+          setInvalid("company_logo", false, "Please upload your company logo.");
+          renderLogo(); updateProgress();
+        });
+      }).catch(function () {
+        logo = null; renderLogo(); setInvalid("company_logo", true, "We couldn't read that image. Please try a different file.");
+      });
+    }
+
+    function renderLogo() {
+      var p = $("logoPreview"), t = $("dzText");
+      if (!logo) {
+        logoInput.value = "";
+        p.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>';
+        t.innerHTML = "<strong>Drop your logo here or click to browse</strong><span>PNG, JPG, WEBP or SVG · max 5 MB · preview shows the circular crop</span>";
+        updateProgress(); return;
+      }
+      p.innerHTML = ""; var img = document.createElement("img"); img.src = logo.dataUrl; img.alt = ""; p.appendChild(img);
+      var warn = (logo.width && (logo.width < 640 || logo.height < 640)) ? " · smaller than the recommended 640 × 640" :
+                 (logo.width !== logo.height ? " · not square – edges may be cropped" : "");
+      t.innerHTML = '<strong>Logo ready</strong><span class="file-name"></span><span>' + logo.width + " × " + logo.height + " px" + warn + "</span>";
+      t.querySelector(".file-name").textContent = logo.name;
+      t.querySelector(".file-name").style.display = "block";
+      var rm = document.createElement("button"); rm.type = "button"; rm.className = "remove-file"; rm.textContent = "Remove";
+      rm.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); logo = null; renderLogo(); });
+      t.appendChild(document.createElement("br")); t.appendChild(rm);
+    }
+
+    // ---- Validation ---------------------------------------------------------
+    function validate(showErrors) {
+      var errors = [];
+      function check(name, ok, msg) { if (!ok) errors.push(name); if (showErrors) setInvalid(name, !ok, msg); }
+
+      check("company_name", !!val("company_name"));
+      check("contact_name", val("contact_name").split(/\s+/).filter(Boolean).length >= 2 || (!showErrors && !!val("contact_name")),
+            val("contact_name") ? "Please enter both a name and surname." : "Please enter the main contact's name and surname.");
+      check("contact_email", isValidEmail(val("contact_email")));
+      check("website", isValidUrl(val("website")));
+      check("sales_display_name", !!val("sales_display_name"));
+      var sales = toE164($("sales_phone_cc").value, val("sales_phone"));
+      check("sales_phone", !!sales);
+      check("support_display_name", !!val("support_display_name"));
+      var support = toE164($("support_phone_cc").value, val("support_phone"));
+      var same = support && sales && support === sales;
+      check("support_phone", !!support && !same, same ? "The Support number must be different from your Sales number." : "Please enter a valid phone number.");
+      check("company_logo", !!logo);
+      check("consent", $("consent").checked);
+      return { errors: errors, sales: sales, support: support };
+    }
+
+    var REQUIRED_COUNT = 10;
+    function updateProgress() {
+      var done = REQUIRED_COUNT - validate(false).errors.length;
+      $("progressBar").style.width = Math.round(done / REQUIRED_COUNT * 100) + "%";
+      $("progressText").textContent = done + " of " + REQUIRED_COUNT + " required fields";
+    }
+
+    // Clear an error as soon as the user fixes it; validate on blur
+    form.addEventListener("input", function (e) {
+      var f = e.target.closest(".field"); if (f && f.classList.contains("invalid")) f.classList.remove("invalid");
+      if (e.target.id === "consent") setInvalid("consent", false);
+      updateProgress(); saveDraftSoon();
+    });
+    form.addEventListener("change", function (e) { if (e.target.id === "consent") setInvalid("consent", false); updateProgress(); saveDraftSoon(); });
+    form.querySelectorAll("input[type=text],input[type=email],input[type=url],input[type=tel]").forEach(function (inp) {
+      inp.addEventListener("blur", function () {
+        if (!inp.value.trim()) return;
+        if (inp.id === "website") inp.value = inp.value.trim();
+        var name = inp.closest(".field").dataset.field;
+        var r = validate(false);
+        setInvalid(name, r.errors.indexOf(name) !== -1);
+        if (name === "support_phone" && r.support && r.support === r.sales) setInvalid(name, true, "The Support number must be different from your Sales number.");
+      });
+    });
+
+    // ---- Draft autosave (text fields only; files can't be stored) ----------
+    var DRAFT_FIELDS = ["company_name", "contact_name", "contact_email", "website", "sales_display_name", "sales_phone", "sales_phone_cc",
+                        "support_display_name", "support_phone", "support_phone_cc", "whatsapp_usage"];
+    var draftTimer;
+    function saveDraftSoon() { clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 400); }
+    function saveDraft() {
+      try {
+        var d = { chip: chipValue }; DRAFT_FIELDS.forEach(function (k) { d[k] = $(k).value; });
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(d));
+        $("draftNote").textContent = "Draft saved on this device";
+      } catch (e) {}
+    }
+    function loadDraft() {
+      try {
+        var d = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); if (!d) return;
+        DRAFT_FIELDS.forEach(function (k) { if (d[k] != null && d[k] !== "") $(k).value = d[k]; });
+        if (d.chip) { var c = form.querySelector('.chip[data-chip="' + d.chip + '"]'); if (c) { c.setAttribute("aria-pressed", "true"); chipValue = d.chip; } }
+        $("draftNote").textContent = "We restored your saved draft";
+      } catch (e) {}
+    }
+    loadDraft(); updateProgress();
+
+    // ---- Submit -------------------------------------------------------------
+    function makeRef() {
+      var a = new Uint8Array(4); (window.crypto || window.msCrypto).getRandomValues(a);
+      return "CLN-" + new Date().toISOString().slice(2, 10).replace(/-/g, "") + "-" + Array.prototype.map.call(a, function (b) { return ("0" + b.toString(16)).slice(-2); }).join("").toUpperCase();
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      $("formAlert").classList.remove("show");
+      if ($("hp_website").value) return; // bot
+
+      var r = validate(true);
+      if (r.errors.length) {
+        var first = fieldEl(r.errors[0]);
+        if (first) { first.scrollIntoView({ behavior: "smooth", block: "center" }); var i = first.querySelector("input,textarea,select"); if (i) setTimeout(function () { i.focus({ preventScroll: true }); }, 300); }
+        if (r.errors[0] === "consent") $("consent").focus();
+        return;
+      }
+
+      var params = new URLSearchParams(location.search);
+      var usageText = val("whatsapp_usage");
+      var ref = makeRef();
+      var payload = {
+        reference: ref,
+        form_name: "Clinch Platform Configuration Form",
+        submitted_at: new Date().toISOString(),
+
+        company_name: val("company_name"),
+        contact_name: val("contact_name"),
+        contact_email: val("contact_email").toLowerCase(),
+        website: normaliseUrl(val("website")),
+
+        sales_display_name: val("sales_display_name"),
+        sales_phone: r.sales,
+        sales_phone_as_entered: val("sales_phone"),
+
+        support_display_name: val("support_display_name"),
+        support_phone: r.support,
+        support_phone_as_entered: val("support_phone"),
+
+        whatsapp_numbers_in_use: chipValue,
+        whatsapp_usage_details: usageText,
+        whatsapp_usage: [chipValue, usageText].filter(Boolean).join(" – "),
+
+        logo_file_name: logo.name,
+        logo_mime_type: logo.type,
+        logo_width: logo.width,
+        logo_height: logo.height,
+        logo_size_bytes: logo.size,
+        logo_base64: logo.dataUrl.slice(logo.dataUrl.indexOf(",") + 1),
+
+        consent: true,
+        page_url: location.href,
+        referrer: document.referrer || "",
+        utm_source: params.get("utm_source") || "",
+        utm_medium: params.get("utm_medium") || "",
+        utm_campaign: params.get("utm_campaign") || "",
+        user_agent: navigator.userAgent
+      };
+
+      var btn = $("submitBtn");
+      btn.disabled = true; btn.classList.add("loading"); btn.querySelector(".btn-label").textContent = "Submitting…";
+
+      fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      }).then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        try { localStorage.removeItem(DRAFT_KEY); } catch (err) {}
+        $("successEmail").textContent = payload.contact_email;
+        $("successRef").textContent = ref;
+        form.style.display = "none"; $("progressWrap").style.display = "none";
+        $("success").classList.add("show");
+        $("success").scrollIntoView({ behavior: "smooth", block: "start" });
+      }).catch(function () {
+        var a = $("formAlert");
+        a.textContent = "Sorry, we couldn't submit your form just now. Please check your connection and try again – your answers are still here.";
+        a.classList.add("show");
+      }).finally(function () {
+        btn.disabled = false; btn.classList.remove("loading"); btn.querySelector(".btn-label").textContent = "Submit configuration";
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
